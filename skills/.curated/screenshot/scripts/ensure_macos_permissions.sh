@@ -13,7 +13,7 @@ fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PERM_SWIFT="$SCRIPT_DIR/macos_permissions.swift"
-MODULE_CACHE="${TMPDIR:-/tmp}/codex-swift-module-cache"
+MODULE_CACHE="${TMPDIR:-/tmp}/tutti-agent-swift-module-cache"
 mkdir -p "$MODULE_CACHE"
 
 screen_capture_status() {
@@ -46,7 +46,7 @@ if [[ "$(screen_capture_status)" != "1" ]]; then
   cat <<'MSG'
 Screen Recording is still not granted.
 Open System Settings > Privacy & Security > Screen Recording and enable it for
-your terminal (and Codex if needed), then rerun your screenshot command.
+your terminal (and Tutti Agent if needed), then rerun your screenshot command.
 MSG
   exit 2
 fi

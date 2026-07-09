@@ -10,7 +10,7 @@ Use a persistent `js_repl` Playwright session to debug local web or Electron app
 ## Preconditions
 
 - `js_repl` must be enabled for this skill.
-- If `js_repl` is missing, enable it in `~/.codex/config.toml`:
+- If `js_repl` is missing, enable it in `~/.tutti-agent/config.toml`:
 
 ```toml
 [features]
@@ -18,8 +18,8 @@ js_repl = true
 ```
 
 - You can also start a new session with `--enable js_repl` (equivalent to `-c features.js_repl=true`).
-- After enabling `js_repl`, start a new Codex session so the tool list refreshes.
-- For now, run this workflow with sandboxing disabled: start Codex with `--sandbox danger-full-access` (or the equivalent config for `sandbox_mode=danger-full-access`). This is a temporary requirement while `js_repl` + Playwright support inside the sandbox is still being completed.
+- After enabling `js_repl`, start a new Tutti Agent session so the tool list refreshes.
+- For now, run this workflow with sandboxing disabled: start Tutti Agent with `--sandbox danger-full-access` (or the equivalent config for `sandbox_mode=danger-full-access`). This is a temporary requirement while `js_repl` + Playwright support inside the sandbox is still being completed.
 - Run setup from the same project directory you need to debug.
 - Treat `js_repl_reset` as a recovery tool, not routine cleanup. Resetting the kernel destroys your Playwright handles.
 
@@ -343,11 +343,11 @@ Default posture:
 
 ## Screenshot Examples
 
-If you plan to emit a screenshot through `codex.emitImage(...)`, use the CSS-normalized paths in the next section by default. Those are the canonical examples for screenshots that will be interpreted by the model or used for coordinate-based follow-up actions. Keep raw captures as an exception for fidelity-sensitive debugging only; the raw exception examples appear after the normalization guidance.
+If you plan to emit a screenshot through `nodeRepl.emitImage(...)`, use the CSS-normalized paths in the next section by default. Those are the canonical examples for screenshots that will be interpreted by the model or used for coordinate-based follow-up actions. Keep raw captures as an exception for fidelity-sensitive debugging only; the raw exception examples appear after the normalization guidance.
 
 ### Model-bound screenshots (default)
 
-If you will emit a screenshot with `codex.emitImage(...)` for model interpretation, normalize it to CSS pixels for the exact region you captured before emitting. This keeps returned coordinates aligned with Playwright CSS pixels if the reply is later used for clicking, and it also reduces image payload size and model token cost.
+If you will emit a screenshot with `nodeRepl.emitImage(...)` for model interpretation, normalize it to CSS pixels for the exact region you captured before emitting. This keeps returned coordinates aligned with Playwright CSS pixels if the reply is later used for clicking, and it also reduces image payload size and model token cost.
 
 Do not emit raw native-window screenshots by default. Skip normalization only when you explicitly need device-pixel fidelity, such as Retina or DPI artifact debugging, pixel-accurate rendering inspection, or another fidelity-sensitive case where raw pixels matter more than payload size. For local-only inspection that will not be emitted to the model, raw capture is fine.
 
@@ -362,7 +362,7 @@ Shared helpers and conventions:
 
 ```javascript
 var emitJpeg = async function (bytes) {
-  await codex.emitImage({
+  await nodeRepl.emitImage({
     bytes,
     mimeType: "image/jpeg",
     detail: "original",
@@ -557,7 +557,7 @@ Use these only when raw pixels matter more than CSS-coordinate alignment, such a
 Web desktop raw emit:
 
 ```javascript
-await codex.emitImage({
+await nodeRepl.emitImage({
   bytes: await page.screenshot({ type: "jpeg", quality: 85 }),
   mimeType: "image/jpeg",
   detail: "original",
@@ -567,7 +567,7 @@ await codex.emitImage({
 Electron raw emit:
 
 ```javascript
-await codex.emitImage({
+await nodeRepl.emitImage({
   bytes: await appWindow.screenshot({ type: "jpeg", quality: 85 }),
   mimeType: "image/jpeg",
   detail: "original",
@@ -577,7 +577,7 @@ await codex.emitImage({
 Mobile raw emit after the mobile web context is already running:
 
 ```javascript
-await codex.emitImage({
+await nodeRepl.emitImage({
   bytes: await mobilePage.screenshot({ type: "jpeg", quality: 85 }),
   mimeType: "image/jpeg",
   detail: "original",
@@ -648,7 +648,7 @@ For Electron debugging, launch the app from `js_repl` through `_electron.launch(
 
 Only run cleanup when the task is actually finished:
 
-- This cleanup is manual. Exiting Codex, closing the terminal, or losing the `js_repl` session does not implicitly run `electronApp.close()`, `context.close()`, or `browser.close()`.
+- This cleanup is manual. Exiting Tutti Agent, closing the terminal, or losing the `js_repl` session does not implicitly run `electronApp.close()`, `context.close()`, or `browser.close()`.
 - For Electron specifically, assume the app may keep running if you leave the session without executing the cleanup cell first.
 
 ```javascript
@@ -679,7 +679,7 @@ appWindow = undefined;
 console.log("Playwright session closed");
 ```
 
-If you plan to exit Codex immediately after debugging, run the cleanup cell first and wait for the `"Playwright session closed"` log before quitting.
+If you plan to exit Tutti Agent immediately after debugging, run the cleanup cell first and wait for the `"Playwright session closed"` log before quitting.
 
 ## Common Failure Modes
 

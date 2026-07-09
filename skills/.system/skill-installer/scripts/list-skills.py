@@ -11,7 +11,7 @@ import urllib.error
 
 from github_utils import github_api_contents_url, github_request
 
-DEFAULT_REPO = "openai/skills"
+DEFAULT_REPO = "tutti-os/skills"
 DEFAULT_PATH = "skills/.curated"
 DEFAULT_REF = "main"
 
@@ -28,15 +28,15 @@ class Args(argparse.Namespace):
 
 
 def _request(url: str) -> bytes:
-    return github_request(url, "codex-skill-list")
+    return github_request(url, "tutti-agent-skill-list")
 
 
-def _codex_home() -> str:
-    return os.environ.get("CODEX_HOME", os.path.expanduser("~/.codex"))
+def _tutti_agent_home() -> str:
+    return os.environ.get("TUTTI_AGENT_HOME", os.path.expanduser("~/.tutti-agent"))
 
 
 def _installed_skills() -> set[str]:
-    root = os.path.join(_codex_home(), "skills")
+    root = os.path.join(_tutti_agent_home(), "skills")
     if not os.path.isdir(root):
         return set()
     entries = set()

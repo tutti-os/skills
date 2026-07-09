@@ -19,13 +19,13 @@ Pull relevant Notion pages, synthesize findings, and publish clear briefs or rep
 ## Workflow
 ### 0) If any MCP call fails because Notion MCP is not connected, pause and set it up:
 1. Add the Notion MCP:
-   - `codex mcp add notion --url https://mcp.notion.com/mcp`
+   - `tutti-agent mcp add notion --url https://mcp.notion.com/mcp`
 2. Enable remote MCP client:
-   - Set `[features].rmcp_client = true` in `config.toml` **or** run `codex --enable rmcp_client`
+   - Set `[features].rmcp_client = true` in `config.toml` **or** run `tutti-agent --enable rmcp_client`
 3. Log in with OAuth:
-   - `codex mcp login notion`
+   - `tutti-agent mcp login notion`
 
-After successful login, the user will have to restart codex. You should finish your answer and tell them so when they try again they can continue with Step 1.
+After successful login, the user will have to restart tutti-agent. You should finish your answer and tell them so when they try again they can continue with Step 1.
 
 ### 1) Gather sources
 - Search first (`Notion:notion-search`); refine queries, and ask the user to confirm if multiple results appear.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cross-platform screenshot helper for Codex skills."""
+"""Cross-platform screenshot helper for Tutti Agent skills."""
 
 from __future__ import annotations
 
@@ -167,7 +167,7 @@ def resolve_output_path(
 
     if mode == "temp":
         tmp_dir = Path(tempfile.gettempdir())
-        tmp_path = tmp_dir / default_filename(fmt, prefix="codex-shot")
+        tmp_path = tmp_dir / default_filename(fmt, prefix="tutti-agent-shot")
         ensure_parent(tmp_path)
         return tmp_path
 
@@ -198,7 +198,7 @@ def run(cmd: list[str]) -> None:
 
 
 def swift_json(script: Path, extra_args: list[str] | None = None) -> dict:
-    module_cache = Path(tempfile.gettempdir()) / "codex-swift-module-cache"
+    module_cache = Path(tempfile.gettempdir()) / "tutti-agent-swift-module-cache"
     module_cache.mkdir(parents=True, exist_ok=True)
     cmd = ["swift", "-module-cache-path", str(module_cache), str(script)]
     if extra_args:

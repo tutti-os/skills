@@ -8,4 +8,6 @@
 
 ### Security & responsible AI
 
-Have you discovered a vulnerability or have concerns about model output? Please e-mail **security@openai.com** and we will respond promptly.
+Have you discovered a vulnerability or have concerns about model output? Please
+report it through the Tutti project security process so maintainers can respond
+promptly.
